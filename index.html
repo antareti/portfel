@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HACKPACK Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.9);
+            border-bottom: 1px solid #ffd70033;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffd700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            color: #bbb;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        .lang-switch {
+            margin-left: 30px;
+            padding: 5px 10px;
+            background: #111;
+            border: 1px solid #ffd700;
+            color: #ffd700;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .lang-switch:hover {
+            background: #ffd700;
+            color: #000;
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 10%;
+            min-height: 90vh;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h1 span {
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #888;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background: transparent;
+            color: #ffd700;
+            border: 2px solid #ffd700;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.4s;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            background: #ffd700;
+            color: #000;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 300px;
+        }
+
+        .glow-circle {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #ffd70033 0%, transparent 70%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .glow-circle img {
+            width: 85%;
+            height: 85%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #ffd700;
+        }
+
+        .skills, .contact {
+            padding: 80px 10%;
+            background: #080808;
+        }
+
+        .skills h2, .contact h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: #ffd700;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            border-top: 3px solid #ffd700;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            background: #161616;
+        }
+
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-card {
+            background: #111;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+            border: 1px solid #ffd70022;
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: #ffd700;
+            transform: scale(1.05);
+        }
+
+        .contact-card h3 {
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            header { padding: 20px 5%; }
+            .hero { padding: 40px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">HACKPACK</div>
+        <div class="nav-container">
+            <nav id="nav-links">
+                <a href="#home" data-key="nav_home">Главная</a>
+                <a href="#skills" data-key="nav_skills">Навыки</a>
+                <a href="#contact" data-key="nav_contact">Контакты</a>
+                <a href="https://www.youtube.com/@добрыйхакер-л7р" target="_blank">YouTube</a>
+            </nav>
+            <button class="lang-switch" onclick="toggleLanguage()" id="langBtn">EN</button>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 id="hero-title">Expert <span>Developer</span> & Hacker</h1>
+            <p id="hero-desc">Создаю инструменты для OSINT, автоматизации и безопасности. Добро пожаловать в мой цифровой штаб.</p>
+            <a href="#contact" class="btn" id="hero-btn">Связаться</a>
+        </div>
+        <div class="hero-image">
+            <div class="glow-circle">
+                <img src="avatar.png" alt="Hacker Profile">
+            </div>
+        </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <h2 id="skills-title">Техническая Экспертиза</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3 id="skill1-title">Кибербезопасность</h3>
+                <p id="skill1-desc">Инструменты OSINT, радиоперехват (SDR), сетевой анализ.</p>
+            </div>
+            <div class="skill-card">
+                <h3 id="skill2-title">Разработка</h3>
+                <p id="skill2-desc">Python (GUI/Боты), Веб (HTML/CSS/JS), Автоматизация.</p>
+            </div>
+            <div class="skill-card">
+                <h3 id="skill3-title">Контент</h3>
+                <p id="skill3-desc">Брендинг YouTube, генерация AI медиа, цифровой арт.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 id="contact-title">Контакты</h2>
+        <div class="contact-container">
+            <div class="contact-card">
+                <h3 id="email-title">Email</h3>
+                <a href="mailto:packhack1977@gmail.com" class="btn">Send Email</a>
+            </div>
+            <div class="contact-card">
+                <h3 id="tg-title">Telegram</h3>
+                <a href="https://t.me/hackpack1977" target="_blank" class="btn">Chat in TG</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const langData = {
+            ru: {
+                nav_home: "Главная",
+                nav_skills: "Навыки",
+                nav_contact: "Контакты",
+                hero_title: "Expert <span>Developer</span> & Hacker",
+                hero_desc: "Создаю инструменты для OSINT, автоматизации и безопасности. Добро пожаловать в мой цифровой штаб.",
+                hero_btn: "Связаться",
+                skills_title: "Техническая Экспертиза",
+                skill1_title: "Кибербезопасность",
+                skill1_desc: "Инструменты OSINT, радиоперехват (SDR), сетевой анализ.",
+                skill2_title: "Разработка",
+                skill2_desc: "Python (GUI/Боты), Веб (HTML/CSS/JS), Автоматизация.",
+                skill3_title: "Контент",
+                skill3_desc: "Брендинг YouTube, генерация AI медиа, цифровой арт.",
+                contact_title: "Связаться со мной",
+                email_title: "Почта",
+                tg_title: "Телеграм",
+                btn_text: "EN"
+            },
+            en: {
+                nav_home: "Home",
+                nav_skills: "Skills",
+                nav_contact: "Contact",
+                hero_title: "Expert <span>Developer</span> & Hacker",
+                hero_desc: "Building tools for OSINT, automation, and security. Welcome to my digital headquarters.",
+                hero_btn: "Contact Me",
+                skills_title: "Technical Expertise",
+                skill1_title: "Cybersecurity",
+                skill1_desc: "OSINT tools, Signal Intelligence (SDR), Network Analysis.",
+                skill2_title: "Development",
+                skill2_desc: "Python (GUI/Bots), Web (HTML/CSS/JS), Automation.",
+                skill3_title: "Content",
+                skill3_desc: "YouTube Branding, AI Media generation, Digital Art.",
+                contact_title: "Contact Me",
+                email_title: "Email",
+                tg_title: "Telegram",
+                btn_text: "RU"
+            }
+        };
+
+        let currentLang = 'ru';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ru' ? 'en' : 'ru';
+            const data = langData[currentLang];
+
+            document.querySelector('[data-key="nav_home"]').textContent = data.nav_home;
+            document.querySelector('[data-key="nav_skills"]').textContent = data.nav_skills;
+            document.querySelector('[data-key="nav_contact"]').textContent = data.nav_contact;
+            document.getElementById('hero-title').innerHTML = data.hero_title;
+            document.getElementById('hero-desc').textContent = data.hero_desc;
+            document.getElementById('hero-btn').textContent = data.hero_btn;
+            document.getElementById('skills-title').textContent = data.skills_title;
+            document.getElementById('skill1-title').textContent = data.skill1_title;
+            document.getElementById('skill1-desc').textContent = data.skill1_desc;
+            document.getElementById('skill2-title').textContent = data.skill2_title;
+            document.getElementById('skill2-desc').textContent = data.skill2_desc;
+            document.getElementById('skill3-title').textContent = data.skill3_title;
+            document.getElementById('skill3-desc').textContent = data.skill3_desc;
+            document.getElementById('contact-title').textContent = data.contact_title;
+            document.getElementById('email-title').textContent = data.email_title;
+            document.getElementById('tg-title').textContent = data.tg_title;
+            document.getElementById('langBtn').textContent = data.btn_text;
+        }
+    </script>
+</body>
+</html>
